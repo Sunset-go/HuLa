@@ -21,28 +21,10 @@
     "file_manager_short_title": "文件",
     "favorite": "收藏列表",
     "favorite_short_title": "收藏",
-    "plugin": "插件",
-    "plugin_manage": "插件管理",
     "more": "更多",
     "opened": "已打开",
     "start_group_chat": "发起群聊",
     "add_friend_or_group": "加好友/群"
-  },
-  "plugins": {
-    "dynamic": "动态列表",
-    "dynamic_short_title": "动态",
-    "chatbot": "ChatBot",
-    "chatbot_short_title": "ChatBot",
-    "status": {
-      "builtin": "已内置",
-      "uninstalling": "卸载中"
-    },
-    "actions": {
-      "install": "安装",
-      "pin": "固定侧边栏",
-      "unpin": "取消固定",
-      "uninstall": "卸载"
-    }
   },
   "search_window": {
     "title": "全网搜索",

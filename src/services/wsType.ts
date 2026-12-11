@@ -74,11 +74,7 @@ export enum WsResponseMessageType {
   WEBRTC_SIGNAL = 'WEBRTC_SIGNAL',
   /** 全局静音 */
   AllMuted = 'AllMuted',
-  CANCEL = 'CANCEL',
-  /** 朋友圈消息推送 */
-  FEED_SEND_MSG = 'feedSendMsg',
-  /** 朋友圈通知（点赞/评论，通过 comment 字段判断） */
-  FEED_NOTIFY = 'feedNotify'
+  CANCEL = 'CANCEL'
 }
 
 export enum NoticeTypeEnum {

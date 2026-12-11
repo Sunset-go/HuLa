@@ -27,8 +27,6 @@ import MediaViewer from '#/views/chat-room/MediaViewer.vue'
 import NoticeDetail from '#/views/chat-room/notice/NoticeDetail.vue'
 import NoticeEdit from '#/views/chat-room/notice/NoticeEdit.vue'
 import NoticeList from '#/views/chat-room/notice/NoticeList.vue'
-import MobileCommunity from '#/views/community/index.vue'
-import DynamicDetailPage from '#/views/community/DynamicDetailPage.vue'
 import AddFriends from '#/views/friends/AddFriends.vue'
 import ConfirmAddFriend from '#/views/friends/ConfirmAddFriend.vue'
 import ConfirmAddGroup from '#/views/friends/ConfirmAddGroup.vue'
@@ -43,10 +41,8 @@ import MobileMy from '#/views/my/index.vue'
 import MobileQRCode from '#/views/my/MobileQRCode.vue'
 import MobileSettings from '#/views/my/MobileSettings.vue'
 import MyMessages from '#/views/my/MyMessages.vue'
-import PublishCommunity from '#/views/my/PublishCommunity.vue'
 import Share from '#/views/my/Share.vue'
 import SimpleBio from '#/views/my/SimpleBio.vue'
-import AiAssistant from '#/views/my/AiAssistant.vue'
 import MyAlbum from '#/views/my/MyAlbum.vue'
 import { TauriCommand } from '@/enums'
 import ConfirmQRLogin from '#/views/ConfirmQRLogin.vue'
@@ -192,11 +188,6 @@ const getMobileRoutes = (): Array<RouteRecordRaw> => [
         component: MobileFriendPage
       },
       {
-        path: '/mobile/community',
-        name: 'mobileCommunity',
-        component: MobileCommunity
-      },
-      {
         path: '/mobile/my',
         name: 'mobileMy',
         component: MobileMy
@@ -234,11 +225,6 @@ const getMobileRoutes = (): Array<RouteRecordRaw> => [
         component: EditBirthday
       },
       {
-        path: 'publishCommunity',
-        name: 'mobilePublishCommunity',
-        component: PublishCommunity
-      },
-      {
         path: 'settings',
         name: 'MobileSettings',
         component: MobileSettings
@@ -257,11 +243,6 @@ const getMobileRoutes = (): Array<RouteRecordRaw> => [
         path: 'SimpleBio',
         name: 'mobileSimpleBio',
         component: SimpleBio
-      },
-      {
-        path: 'aiAssistant',
-        name: 'mobileAiAssistant',
-        component: AiAssistant
       },
       {
         path: 'myAlbum',
@@ -329,12 +310,6 @@ const getMobileRoutes = (): Array<RouteRecordRaw> => [
     path: '/mobile/rtcCall',
     name: 'rtcCall',
     component: () => import('../mobile/views/rtcCall/index.vue')
-  },
-  {
-    path: '/mobile/dynamic/:id',
-    name: 'mobileDynamicDetail',
-    component: DynamicDetailPage,
-    props: true
   }
 ]
 
@@ -363,38 +338,6 @@ const getDesktopRoutes = (): Array<RouteRecordRaw> => [
     ]
   },
   {
-    path: '/robot',
-    name: 'robot',
-    component: () => import('@/plugins/robot/index.vue'),
-    children: [
-      {
-        path: '/welcome',
-        name: 'welcome',
-        component: () => import('@/plugins/robot/views/Welcome.vue')
-      },
-      {
-        path: '/chat',
-        name: 'chat',
-        component: () => import('@/plugins/robot/views/Chat.vue')
-      },
-      {
-        path: '/chatSettings',
-        name: 'chatSettings',
-        component: () => import('@/plugins/robot/views/chatSettings/index.vue')
-      },
-      {
-        path: '/imageGeneration',
-        name: 'imageGeneration',
-        component: () => import('@/plugins/robot/views/ImageGeneration.vue')
-      },
-      {
-        path: '/videoGeneration',
-        name: 'videoGeneration',
-        component: () => import('@/plugins/robot/views/VideoGeneration.vue')
-      }
-    ]
-  },
-  {
     path: '/mail',
     name: 'mail',
     component: () => import('@/views/mailWindow/index.vue')
@@ -403,21 +346,6 @@ const getDesktopRoutes = (): Array<RouteRecordRaw> => [
     path: '/fileManager',
     name: 'fileManager',
     component: () => import('@/views/fileManagerWindow/index.vue')
-  },
-  {
-    path: '/dynamic',
-    name: 'dynamic',
-    component: () => import('@/plugins/dynamic/index.vue')
-  },
-  {
-    path: '/dynamic/:id',
-    name: 'dynamicDetailWithId',
-    component: () => import('@/plugins/dynamic/detail.vue')
-  },
-  {
-    path: '/dynamicDetail',
-    name: 'dynamicDetail',
-    component: () => import('@/plugins/dynamic/detail.vue')
   },
   {
     path: '/onlineStatus',

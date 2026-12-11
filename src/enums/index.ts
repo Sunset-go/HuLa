@@ -146,8 +146,6 @@ export enum StoresEnum {
   HISTORY = 'history',
   /** 聊天列表 */
   CHAT_LIST = 'chatList',
-  /** 插件列表 */
-  PLUGINS = 'plugins',
   /** 侧边栏头部菜单栏 */
   MENUTOP = 'menuTop',
   /** 账号账号历史记录列表 */
@@ -188,12 +186,6 @@ export enum StoresEnum {
   SCANNER = 'scanner',
   /** 引导状态 */
   GUIDE = 'guide',
-  /** 动态/朋友圈 */
-  FEED = 'feed',
-  /** 朋友圈通知 */
-  FEED_NOTIFICATION = 'feedNotification',
-  /** Bot 视图状态 */
-  BOT = 'bot',
   /** 文件管理 */
   FILE = 'file',
   /** 缩略图缓存 */
@@ -245,21 +237,6 @@ export enum MsgEnum {
   AI,
   /** 位置 18*/
   LOCATION
-}
-
-/**
- * AI 消息内容类型枚举
- * 用于标识 AI 生成的消息内容类型（文本、图片、视频、音频）
- */
-export enum AiMsgContentTypeEnum {
-  /** 文本 1 */
-  TEXT = 1,
-  /** 图片 2 */
-  IMAGE = 2,
-  /** 视频 3 */
-  VIDEO = 3,
-  /** 音频 4 */
-  AUDIO = 4
 }
 
 /**
@@ -568,8 +545,6 @@ export enum TauriCommand {
   REMOVE_TOKENS = 'remove_tokens',
   /** 查询聊天历史记录 */
   QUERY_CHAT_HISTORY = 'query_chat_history',
-  /** AI 消息流式发送 */
-  AI_MESSAGE_SEND_STREAM = 'ai_message_send_stream',
   /** 生成 MinIO 预签名 URL */
   GENERATE_MINIO_PRESIGNED_URL = 'generate_minio_presigned_url',
   /** 通过 Rust 端 PUT 上传本地文件 */
@@ -767,41 +742,6 @@ export enum ImUrlEnum {
   GET_MSG_LIST = 'getMsgList',
   /** 获取成员统计 */
   GET_MEMBER_STATISTIC = 'getMemberStatistic',
-
-  /** 获取朋友圈详情 */
-  FEED_DETAIL = 'feedDetail',
-  /** 获取朋友圈列表 */
-  FEED_LIST = 'feedList',
-  /** 发布朋友圈 */
-  PUSH_FEED = 'pushFeed',
-  /** 删除朋友圈 */
-  DEL_FEED = 'delFeed',
-  /** 编辑朋友圈 */
-  EDIT_FEED = 'editFeed',
-  /** 获取朋友圈权限 */
-  GET_FEED_PERMISSION = 'getFeedPermission',
-
-  // 朋友圈点赞相关
-  /** 点赞或取消点赞 */
-  FEED_LIKE_TOGGLE = 'feedLikeToggle',
-  /** 获取点赞列表 */
-  FEED_LIKE_LIST = 'feedLikeList',
-  /** 获取点赞数量 */
-  FEED_LIKE_COUNT = 'feedLikeCount',
-  /** 判断是否已点赞 */
-  FEED_LIKE_HAS_LIKED = 'feedLikeHasLiked',
-
-  // 朋友圈评论相关
-  /** 发表评论 */
-  FEED_COMMENT_ADD = 'feedCommentAdd',
-  /** 删除评论 */
-  FEED_COMMENT_DELETE = 'feedCommentDelete',
-  /** 获取评论列表 */
-  FEED_COMMENT_LIST = 'feedCommentList',
-  /** 获取所有评论列表（不分页） */
-  FEED_COMMENT_ALL = 'feedCommentAll',
-  /** 获取评论数量 */
-  FEED_COMMENT_COUNT = 'feedCommentCount',
 
   // 群成员信息
   /** 获取所有用户基础信息 */

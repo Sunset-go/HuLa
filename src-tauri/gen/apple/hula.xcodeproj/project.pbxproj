@@ -87,7 +87,6 @@
 		B83317330D17DD50F7382EE7 /* common.rs */ = {isa = PBXFileReference; lastKnownFileType = text; path = common.rs; sourceTree = "<group>"; };
 		B8C5C8B5CA56D55663BDD69E /* KeyboardAccessory.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = KeyboardAccessory.mm; sourceTree = "<group>"; };
 		B95348A7F1567588F739A120 /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
-		BC64FCD69E86EA39FE9D8E0D /* ai_command.rs */ = {isa = PBXFileReference; lastKnownFileType = text; path = ai_command.rs; sourceTree = "<group>"; };
 		BEB6A0287B0C05B54BB18D76 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
 		C06894DAF450154EAA9FAA93 /* HuLa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HuLa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C1A5845CBADF7638F3604280 /* macos_runtime_guard.rs */ = {isa = PBXFileReference; lastKnownFileType = text; path = macos_runtime_guard.rs; sourceTree = "<group>"; };
@@ -270,7 +269,6 @@
 		8B44FAC151D4C78B865B586B /* command */ = {
 			isa = PBXGroup;
 			children = (
-				BC64FCD69E86EA39FE9D8E0D /* ai_command.rs */,
 				620E72A343342D8D27877083 /* app_state_command.rs */,
 				E5A7512432812C2EA3606AAE /* chat_history_command.rs */,
 				08540D26D56575B5EDCCEFED /* contact_command.rs */,

@@ -21,28 +21,10 @@
     "file_manager_short_title": "Archivos",
     "favorite": "Favoritos",
     "favorite_short_title": "Favoritos",
-    "plugin": "Plugins",
-    "plugin_manage": "Gestión de plugins",
     "more": "Más",
     "opened": "(ventana abierta)",
     "start_group_chat": "Iniciar chat de grupo",
     "add_friend_or_group": "Añadir amigo/grupo"
-  },
-  "plugins": {
-    "dynamic": "Momentos",
-    "dynamic_short_title": "Momentos",
-    "chatbot": "ChatBot",
-    "chatbot_short_title": "ChatBot",
-    "status": {
-      "builtin": "Integrado",
-      "uninstalling": "Desinstalando"
-    },
-    "actions": {
-      "install": "Instalar",
-      "pin": "Fijar en la barra lateral",
-      "unpin": "Dejar de fijar",
-      "uninstall": "Desinstalar"
-    }
   },
   "search_window": {
     "title": "Búsqueda global",

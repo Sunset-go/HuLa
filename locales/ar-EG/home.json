@@ -21,28 +21,10 @@
     "file_manager_short_title": "الملفات",
     "favorite": "المفضلة",
     "favorite_short_title": "المفضلة",
-    "plugin": "الإضافات",
-    "plugin_manage": "إدارة الإضافات",
     "more": "المزيد",
     "opened": "مفتوح",
     "start_group_chat": "بدء محادثة جماعية",
     "add_friend_or_group": "إضافة صديق/مجموعة"
-  },
-  "plugins": {
-    "dynamic": "المنشورات",
-    "dynamic_short_title": "المنشورات",
-    "chatbot": "ChatBot",
-    "chatbot_short_title": "ChatBot",
-    "status": {
-      "builtin": "مدمج",
-      "uninstalling": "جارٍ الإزالة"
-    },
-    "actions": {
-      "install": "تثبيت",
-      "pin": "تثبيت في الشريط الجانبي",
-      "unpin": "إلغاء التثبيت",
-      "uninstall": "إزالة"
-    }
   },
   "search_window": {
     "title": "البحث الشامل",

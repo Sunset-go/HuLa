@@ -171,7 +171,6 @@ import { useChatStore } from '@/stores/chat.ts'
 import { useGlobalStore } from '@/stores/global.ts'
 import { useGroupStore } from '@/stores/group.ts'
 import { useSettingStore } from '@/stores/setting'
-import { useBotStore } from '@/stores/bot'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 import { AvatarUtils } from '@/utils/AvatarUtils'
 import { formatTimestamp } from '@/utils/ComputedTime.ts'
@@ -184,11 +183,9 @@ const chatStore = useChatStore()
 const globalStore = useGlobalStore()
 const groupStore = useGroupStore()
 const settingStore = useSettingStore()
-const botStore = useBotStore()
 const { addListener } = useTauriListener()
 const { themes } = storeToRefs(settingStore)
 const { syncLoading } = storeToRefs(chatStore)
-const botDisplayText = computed(() => botStore.displayText)
 const { checkRoomAtMe, getMessageSenderName, formatMessageContent } = useReplaceMsg()
 const { openMsgSession } = useCommon()
 const msgScrollbar = useTemplateRef<HTMLElement>('msg-scrollbar')
@@ -292,10 +289,6 @@ const sessionList = computed(() => {
           // 使用缓存的值，但如果未读数为0，强制isAtMe为false
           displayMsg = cached.msg
           isAtMe = item.unreadCount > 0 ? cached.isAtMe : false
-        }
-
-        if (item.account === UserType.BOT) {
-          displayMsg = botDisplayText.value || displayMsg
         }
 
         return {

@@ -13,7 +13,6 @@
     "resources": [
       "tray",
       "configuration",
-      "draco",
       "docs"
     ],
     "active": true,

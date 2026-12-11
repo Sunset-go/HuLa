@@ -7,8 +7,6 @@ import { isMobile } from './PlatformConstants'
 
 // Tauri 资源目录下存放用户数据的根目录名
 const USER_DATA = 'userData'
-// 统一存放三维模型的子目录名
-const MODELS_DIR = 'models'
 // 用户专属表情包目录名
 const EMOJIS_DIR = 'emojis'
 // AI 生成资源目录名
@@ -181,51 +179,6 @@ export const persistAiImageFile = async (options: {
   const { relativePath, absolutePath, baseDir } = await buildAiImagePaths(options)
   await writeFile(relativePath, options.data, { baseDir })
   return { relativePath, absolutePath }
-}
-
-/**
- * 确保模型存储目录 userData/models 存在，并返回该目录的相对路径。
- */
-const ensureModelsDir = async (): Promise<string> => {
-  await ensureUserDataRoot()
-  const modelsPath = await join(USER_DATA, MODELS_DIR)
-  const baseDir = isMobile() ? BaseDirectory.AppData : BaseDirectory.Resource
-  const hasModelsDir = await exists(modelsPath, { baseDir })
-  if (!hasModelsDir) {
-    await mkdir(modelsPath, {
-      baseDir,
-      recursive: true
-    })
-  }
-  return modelsPath
-}
-
-/**
- * 确保指定模型文件已经缓存在本地。
- * 若不存在则从远程链接下载并写入 userData/models 目录。
- * 最终返回模型文件在资源目录下的绝对路径。
- * @param fileName 模型文件名，如 hula.glb
- * @param remoteUrl 模型远程下载地址
- */
-export const ensureModelFile = async (fileName: string, remoteUrl: string): Promise<string> => {
-  const modelsDir = await ensureModelsDir()
-  const modelRelativePath = await join(modelsDir, fileName)
-  const baseDir = isMobile() ? BaseDirectory.AppData : BaseDirectory.Resource
-  const modelExists = await exists(modelRelativePath, { baseDir })
-
-  if (!modelExists) {
-    const response = await fetch(remoteUrl)
-    if (!response.ok) {
-      throw new Error(`下载模型失败: ${response.status} ${response.statusText}`)
-    }
-    const buffer = await response.arrayBuffer()
-    await writeFile(modelRelativePath, new Uint8Array(buffer), {
-      baseDir
-    })
-  }
-
-  const baseDirPath = isMobile() ? await appDataDir() : await resourceDir()
-  return await join(baseDirPath, modelRelativePath)
 }
 
 /**

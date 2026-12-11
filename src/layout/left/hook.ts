@@ -30,8 +30,6 @@ export const leftHook = () => {
   const groupStore = useGroupStore()
   /** 是否展示个人信息浮窗 */
   const infoShow = ref(false)
-  /** 是否显示上半部分操作栏中的提示 */
-  const tipShow = ref(true)
   const themeColor = ref(themes.content === ThemeEnum.DARK ? 'rgba(63,63,63, 0.2)' : 'rgba(241,241,241, 0.2)')
   /** 已打开窗口的列表 */
   const openWindowsList = ref(new Set())
@@ -215,7 +213,6 @@ export const leftHook = () => {
     settingShow,
     shrinkStatus,
     infoShow,
-    tipShow,
     themeColor,
     openWindowsList,
     editInfo,

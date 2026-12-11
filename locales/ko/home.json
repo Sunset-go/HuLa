@@ -21,28 +21,10 @@
     "file_manager_short_title": "파일",
     "favorite": "즐겨찾기",
     "favorite_short_title": "즐겨찾기",
-    "plugin": "플러그인",
-    "plugin_manage": "플러그인 관리",
     "more": "더보기",
     "opened": "열림",
     "start_group_chat": "그룹 채팅 시작",
     "add_friend_or_group": "친구/그룹 추가"
-  },
-  "plugins": {
-    "dynamic": "모멘트",
-    "dynamic_short_title": "모멘트",
-    "chatbot": "챗봇",
-    "chatbot_short_title": "챗봇",
-    "status": {
-      "builtin": "기본 제공",
-      "uninstalling": "제거 중"
-    },
-    "actions": {
-      "install": "설치",
-      "pin": "사이드바에 고정",
-      "unpin": "고정 해제",
-      "uninstall": "제거"
-    }
   },
   "search_window": {
     "title": "전체 검색",

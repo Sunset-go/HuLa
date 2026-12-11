@@ -7,15 +7,18 @@
     <template #container>
       <div class="flex flex-col overflow-auto h-full relative">
         <div class="flex flex-col p-[10px_20px_0px_20px] gap-20px">
-          <CommunityTab @update="onUpdate" :options="tabOptions" active-tab-name="friend-message">
-            <template #friend-message>
-              <MobileApplyList :close-header="true" type="friend" />
-            </template>
-
-            <template #group-message>
-              <MobileApplyList :close-header="true" type="group" />
-            </template>
-          </CommunityTab>
+          <n-tabs :default-value="activeTabName" animated class="h-full overflow-hidden tab">
+            <n-tab-pane
+              v-for="tab in tabOptions"
+              :key="tab.name"
+              :name="tab.name"
+              :tab="tab.tab"
+              display-directive="show:lazy"
+              class="flex flex-col gap-4">
+              <MobileApplyList :close-header="true" :type="tab.name === 'friend-message' ? 'friend' : 'group'" />
+              <div class="w-full" style="height: 1px"></div>
+            </n-tab-pane>
+          </n-tabs>
         </div>
       </div>
     </template>
@@ -27,9 +30,7 @@ import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
-const onUpdate = (newTab: string) => {
-  console.log('已更新：', newTab)
-}
+const activeTabName = 'friend-message'
 
 const tabOptions = reactive([
   {

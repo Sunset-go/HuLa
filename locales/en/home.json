@@ -21,28 +21,10 @@
     "file_manager_short_title": "Files",
     "favorite": "Favorites",
     "favorite_short_title": "Favorites",
-    "plugin": "Plugins",
-    "plugin_manage": "Plugin Management",
     "more": "More",
     "opened": "opened",
     "start_group_chat": "Start group chat",
     "add_friend_or_group": "Add friend/group"
-  },
-  "plugins": {
-    "dynamic": "Moments",
-    "dynamic_short_title": "Moments",
-    "chatbot": "ChatBot",
-    "chatbot_short_title": "ChatBot",
-    "status": {
-      "builtin": "Built-in",
-      "uninstalling": "Uninstalling"
-    },
-    "actions": {
-      "install": "Install",
-      "pin": "Pin to sidebar",
-      "unpin": "Unpin",
-      "uninstall": "Uninstall"
-    }
   },
   "search_window": {
     "title": "Global Search",

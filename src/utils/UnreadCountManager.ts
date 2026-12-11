@@ -48,12 +48,10 @@ export class UnreadCountManager {
    * 计算全局未读计数
    * @param sessionList 会话列表
    * @param unReadMark 全局未读标记对象
-   * @param feedUnreadCount 朋友圈未读数（可选）
    */
   public calculateTotal(
     sessionList: SessionItem[],
-    unReadMark: { newFriendUnreadCount: number; newGroupUnreadCount: number; newMsgUnreadCount: number },
-    feedUnreadCount?: number
+    unReadMark: { newFriendUnreadCount: number; newGroupUnreadCount: number; newMsgUnreadCount: number }
   ) {
     // 计算总未读数（排除免打扰的会话）
     const totalUnread = sumBy(sessionList, (session) => {
@@ -66,8 +64,8 @@ export class UnreadCountManager {
     // 更新全局未读计数
     unReadMark.newMsgUnreadCount = totalUnread
 
-    // 更新系统徽章（包含朋友圈未读数）
-    this.updateSystemBadge(unReadMark, feedUnreadCount)
+    // 更新系统徽章
+    this.updateSystemBadge(unReadMark)
   }
 
   /**
@@ -83,22 +81,17 @@ export class UnreadCountManager {
   /**
    * 更新系统徽章计数
    * @param unReadMark 全局未读标记对象
-   * @param feedUnreadCount 朋友圈未读数（可选）
    */
-  private async updateSystemBadge(
-    unReadMark: {
-      newFriendUnreadCount: number
-      newGroupUnreadCount: number
-      newMsgUnreadCount: number
-    },
-    feedUnreadCount?: number
-  ): Promise<void> {
+  private async updateSystemBadge(unReadMark: {
+    newFriendUnreadCount: number
+    newGroupUnreadCount: number
+    newMsgUnreadCount: number
+  }): Promise<void> {
     // 计算所有类型的未读总数
     const messageUnread = Math.max(0, unReadMark.newMsgUnreadCount || 0)
     const friendUnread = Math.max(0, unReadMark.newFriendUnreadCount || 0)
     const groupUnread = Math.max(0, unReadMark.newGroupUnreadCount || 0)
-    const feedUnread = Math.max(0, feedUnreadCount || 0)
-    const badgeTotal = messageUnread + friendUnread + groupUnread + feedUnread
+    const badgeTotal = messageUnread + friendUnread + groupUnread
 
     const countValue = badgeTotal > 0 ? badgeTotal : undefined
 
@@ -132,17 +125,13 @@ export class UnreadCountManager {
   /**
    * 手动刷新系统徽章计数
    * @param unReadMark 全局未读标记对象
-   * @param feedUnreadCount 朋友圈未读数（可选）
    */
-  public refreshBadge(
-    unReadMark: {
-      newFriendUnreadCount: number
-      newGroupUnreadCount: number
-      newMsgUnreadCount: number
-    },
-    feedUnreadCount?: number
-  ) {
-    this.updateSystemBadge(unReadMark, feedUnreadCount)
+  public refreshBadge(unReadMark: {
+    newFriendUnreadCount: number
+    newGroupUnreadCount: number
+    newMsgUnreadCount: number
+  }) {
+    this.updateSystemBadge(unReadMark)
   }
 
   /**

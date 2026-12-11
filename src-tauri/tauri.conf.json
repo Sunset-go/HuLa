@@ -16,7 +16,6 @@
     "resources": [
       "tray",
       "configuration",
-      "draco",
       "docs"
     ],
     "createUpdaterArtifacts": true,

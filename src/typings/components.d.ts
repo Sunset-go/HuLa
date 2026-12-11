@@ -23,8 +23,6 @@ declare module 'vue' {
     ChatMultiMsg: typeof import('./../components/rightBox/chatBox/ChatMultiMsg.vue')['default']
     ChatSidebar: typeof import('./../components/rightBox/chatBox/ChatSidebar.vue')['default']
     Community: typeof import('./../mobile/components/my/community.vue')['default']
-    CommunityContent: typeof import('./../mobile/components/community/CommunityContent.vue')['default']
-    CommunityTab: typeof import('./../mobile/components/community/CommunityTab.vue')['default']
     ContextMenu: typeof import('./../components/common/ContextMenu.vue')['default']
     Details: typeof import('./../components/rightBox/Details.vue')['default']
     Emoji: typeof import('./../components/rightBox/renderMessage/Emoji.vue')['default']
