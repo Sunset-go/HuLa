@@ -383,11 +383,23 @@ export const useChatStore = defineStore(
         }
       }
 
-      try {
-        // 从服务器加载消息
-        await getPageMsg(pageSize, roomId, '')
-      } catch (error) {
-        console.error('无法加载消息:', error)
+      // 4. 从服务器加载消息，失败后重试最多 3 次，间隔 1 秒
+      let pageMsgErr: unknown = null
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await getPageMsg(pageSize, roomId, '')
+          pageMsgErr = null
+          break
+        } catch (error) {
+          pageMsgErr = error
+          console.error(`[changeRoom] 加载消息失败，第 ${attempt + 1} 次重试:`, roomId, error)
+          if (attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+          }
+        }
+      }
+      if (pageMsgErr !== null) {
+        console.error('[changeRoom] 消息加载重试全部失败:', roomId, pageMsgErr)
         currentMessageOptions.value = {
           isLast: false,
           isLoading: false,
@@ -498,7 +510,20 @@ export const useChatStore = defineStore(
           customErrorMessage: '获取消息列表失败',
           errorType: ErrorType.Network
         }
-      )
+      ).catch((error) => {
+        console.error('[getPageMsg] PAGE_MSG 失败，已初始化空消息表:', roomId, error)
+        // 失败时初始化空消息表，避免 currentMessageMap 为 undefined 导致渲染异常
+        if (!messageMap[roomId]) {
+          messageMap[roomId] = {}
+        }
+        messageOptions[roomId] = {
+          isLast: true,
+          isLoading: false,
+          cursor: ''
+        }
+        throw error
+      })
+      if (!data) return
 
       // 更新 messageOptions
       messageOptions[roomId] = {
@@ -549,13 +574,30 @@ export const useChatStore = defineStore(
                 {} as Record<string, SessionItem>
               )
             : undefined
-        const data: any = await invokeWithErrorHandler(TauriCommand.LIST_CONTACTS, undefined, {
-          customErrorMessage: '获取会话列表失败',
-          errorType: ErrorType.Network
-        }).catch(() => {
-          sessionOptions.isLoading = false
-          return null
-        })
+        const data: any = await (async () => {
+          let result: any = null
+          let lastErr: unknown = null
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              result = await invokeWithErrorHandler(TauriCommand.LIST_CONTACTS, undefined, {
+                customErrorMessage: '获取会话列表失败',
+                errorType: ErrorType.Network
+              })
+              lastErr = null
+              break
+            } catch (error) {
+              lastErr = error
+              console.error(`[getSessionList] LIST_CONTACTS 失败，第 ${attempt + 1} 次重试:`, error)
+              if (attempt < 2) {
+                await new Promise((resolve) => setTimeout(resolve, 1000))
+              }
+            }
+          }
+          if (!result) {
+            console.error('[getSessionList] 会话列表重试全部失败:', lastErr)
+          }
+          return result
+        })()
         if (!data) {
           // 拉取失败也要恢复未读角标的展示，避免 unreadReady 卡在 false
           globalStore.unreadReady = true
