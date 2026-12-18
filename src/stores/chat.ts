@@ -491,7 +491,12 @@ export const useChatStore = defineStore(
       // 获取当前房间ID，用于后续比较
       const requestRoomId = globalStore.currentSessionRoomId
 
-      await getPageMsg(size, requestRoomId, currentMessageOptions.value?.cursor, async)
+      // getPageMsg 失败时已重置加载状态并初始化空消息表，这里仅记录日志，避免向上抛出未捕获拒绝
+      try {
+        await getPageMsg(size, requestRoomId, currentMessageOptions.value?.cursor, async)
+      } catch (error) {
+        console.error('[getMsgList] 获取消息列表失败:', requestRoomId, error)
+      }
     }
 
     const getPageMsg = async (pageSize: number, roomId: string, cursor: string = '', async?: boolean) => {
@@ -517,7 +522,7 @@ export const useChatStore = defineStore(
           messageMap[roomId] = {}
         }
         messageOptions[roomId] = {
-          isLast: true,
+          isLast: false,
           isLoading: false,
           cursor: ''
         }
@@ -553,6 +558,9 @@ export const useChatStore = defineStore(
         opts.cursor = ''
         messageOptions[roomId] = opts
         await getPageMsg(size, roomId, '')
+      } catch (error) {
+        // 拉取失败时 getPageMsg 已初始化空消息表，此处仅记录日志，保证重连流程不中断
+        console.error('[fetchCurrentRoomRemoteOnce] 拉取当前会话消息失败:', roomId, error)
       } finally {
         remoteSyncLocks.delete(roomId)
       }

@@ -498,6 +498,9 @@ const handleWebsocketEvent = async (event: any) => {
       }
     }
     unreadCountManager.refreshBadge(globalStore.unReadMark)
+  } catch (error) {
+    // 重连同步失败不应冒泡为未捕获拒绝，避免中断后续事件处理
+    console.error('[Websocket] 重连同步失败:', error)
   } finally {
     // 同步完成，隐藏加载状态
     chatStore.syncLoading = false
